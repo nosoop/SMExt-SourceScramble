@@ -3,8 +3,7 @@
 
 #include <cstdlib>
 
-#include <sourcehook.h>
-#include <sh_memory.h>
+#include <khook/memory.hpp>
 
 HandleType_t g_MemoryBlockType = 0;
 
@@ -12,8 +11,8 @@ struct MemoryBlock {
 	MemoryBlock(size_t size) : size{size}, disowned{false} {
 		this->block = calloc(size, 1);
 		
-		SourceHook::SetMemAccess((void*) this->block, size * sizeof(uint8_t),
-				SH_MEM_READ | SH_MEM_WRITE | SH_MEM_EXEC);
+		KHook::Memory::SetAccess((void*) this->block, size * sizeof(uint8_t),
+				KHook::Memory::READ | KHook::Memory::WRITE | KHook::Memory::EXECUTE);
 	}
 	
 	~MemoryBlock() {

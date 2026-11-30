@@ -1,10 +1,8 @@
 #include "extension.h"
 #include "mempatch.h"
 
-#include <sourcehook.h>
-#include <sh_memory.h>
-
 #include <am-vector.h>
+#include <khook/memory.hpp>
 
 #include "userconf/mempatches.h"
 
@@ -51,8 +49,8 @@ public:
 		}
 		ByteVectorRead(vecRestore, (uint8_t*) pAddress, vecPatch.size());
 		
-		SourceHook::SetMemAccess((void*) this->pAddress, vecPatch.size() * sizeof(uint8_t),
-				SH_MEM_READ | SH_MEM_WRITE | SH_MEM_EXEC);
+		KHook::Memory::SetAccess((void*) this->pAddress, vecPatch.size() * sizeof(uint8_t),
+				KHook::Memory::READ | KHook::Memory::WRITE | KHook::Memory::EXECUTE);
 		ByteVectorWrite(vecPatch, (uint8_t*) pAddress);
 		
 		for (size_t i = 0; i < vecPatch.size(); i++) {
