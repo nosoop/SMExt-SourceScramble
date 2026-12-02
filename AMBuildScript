@@ -353,9 +353,9 @@ class ExtensionConfig(ScriptingMixin, object):
     return self.ConfigureForHL2(binary)
 
 Extension = ExtensionConfig()
+Extension.configure()
 Extension.detectSDKs()
 Extension.detectSPCompiler()
-Extension.configure()
 
 # This will clone the list and each cxx object as we recurse, preventing child
 # scripts from messing up global state.
