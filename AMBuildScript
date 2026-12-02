@@ -135,8 +135,9 @@ class ExtensionConfig(ScriptingMixin, object):
       if cxx.version < 'gcc-9':
         raise Exception('Only GCC versions 9 or later are supported, full C++17 support is required.')
     elif cxx.family == 'clang':
-      if cxx.version < 'clang-5':
-        raise Exception('Only clang versions 5 or later are supported, full C++17 support is required.')
+      if cxx.version < 'clang-18':
+        raise Exception('Only clang versions 18 or later are supported, -fvisibility-global-new-delete=force-hidden flag required.')
+      cxx.cxxflags += ["-fvisibility-global-new-delete=force-hidden"]
 
     if cxx.like('gcc'):
       self.configure_gcc(cxx)
