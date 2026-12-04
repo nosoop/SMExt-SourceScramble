@@ -34,7 +34,7 @@ jobs:
 
           - target_sm_version: "1.13"
             sm_branch: "master"
-            meta_branch: "master"
+            meta_branch: "1.12-dev"
 
           - os: ubuntu-22.04
             os_short: linux
